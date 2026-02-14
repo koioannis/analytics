@@ -1,0 +1,8 @@
+psycopg2-binary>=2.9,<3
+python-dotenv>=1.0,<2
+pydantic>=2.6,<3
+tqdm>=4.66,<5
+dbt-core>=1.8,<2
+dbt-postgres>=1.8,<2
+# For later Azure Blob support:
+# azure-storage-blob>=12.20,<13

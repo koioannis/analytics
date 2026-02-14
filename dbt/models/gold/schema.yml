@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: metric_requests_per_minute
+    columns:
+      - name: minute_ts
+        tests:
+          - not_null
+      - name: request_count
+        tests:
+          - not_null
+
+  - name: metric_error_rate_by_route
+    columns:
+      - name: hour_ts
+        tests:
+          - not_null
+      - name: route
+        tests:
+          - not_null
+
+  - name: metric_p95_latency_by_route
+    columns:
+      - name: hour_ts
+        tests:
+          - not_null
+      - name: route
+        tests:
+          - not_null
