@@ -6,6 +6,8 @@
 make up
 ```
 
+`make up` builds the custom Superset image (`superset/Dockerfile`) that includes the Postgres driver.
+
 2. Ensure Superset metadata/admin are initialized:
 
 ```bash
@@ -23,12 +25,8 @@ make demo
 ## What is auto-provisioned
 
 - Database connection: `analytics`
-- Datasets in schema `gold`:
-  - `metric_requests_per_minute`
-  - `metric_error_rate_by_route`
-  - `metric_p95_latency_by_route`
 
-If datasets are missing (for example before dbt has created `gold` views), rerun:
+If the Postgres connection is missing, rerun:
 
 ```bash
 make superset-sync
@@ -36,7 +34,7 @@ make superset-sync
 
 ## Build dashboard from `gold` views
 
-1. Charts -> + Chart.
-2. Pick one of the pre-provisioned datasets above.
+1. Data -> Datasets -> + Dataset.
+2. Choose connection `analytics`, schema `gold`, and the table/view you want.
 3. Create 2-3 charts and save them.
 4. Dashboards -> + Dashboard and add the charts.

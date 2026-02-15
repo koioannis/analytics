@@ -14,5 +14,5 @@ superset fab create-admin \
 
 superset init
 
-# Register analytics Postgres datasource and gold datasets (idempotent).
+# Register analytics Postgres datasource (idempotent).
 python /app/pythonpath/provision_assets.py

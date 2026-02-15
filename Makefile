@@ -9,7 +9,7 @@ endif
 .PHONY: up down logs superset-init superset-sync gen ingest dbt demo
 
 up:
-	docker compose up -d
+	docker compose up -d --build
 
 down:
 	docker compose down

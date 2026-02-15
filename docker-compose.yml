@@ -18,7 +18,10 @@ services:
       retries: 10
 
   superset:
-    image: apache/superset:latest
+    build:
+      context: .
+      dockerfile: superset/Dockerfile
+    image: poc-superset:local
     container_name: poc_superset
     restart: unless-stopped
     depends_on:
@@ -35,6 +38,8 @@ services:
       SUPERSET_ADMIN_LASTNAME: ${SUPERSET_ADMIN_LASTNAME:-Admin}
       SUPERSET_ADMIN_EMAIL: ${SUPERSET_ADMIN_EMAIL:-admin@example.com}
       SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:-admin}
+      SUPERSET_ANALYTICS_DB_NAME: ${SUPERSET_ANALYTICS_DB_NAME:-analytics}
+      SUPERSET_ANALYTICS_DB_URI: ${SUPERSET_ANALYTICS_DB_URI:-postgresql+psycopg2://postgres:postgres@postgres:5432/analytics}
       PYTHONPATH: /app/pythonpath
     volumes:
       - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
